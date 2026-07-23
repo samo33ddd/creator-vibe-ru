@@ -1,3 +1,5 @@
+**[Русская версия](README.ru.md)**
+
 # creator-vibe
 
 > Stop polishing the machinery. Build what the person actually needs.
