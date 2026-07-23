@@ -41,6 +41,12 @@ With `creator-vibe` as the primary decision layer, it can reach the point undern
 
 That is the difference: not less thought, but thought aimed at the thing that matters.
 
+## Use it in a task
+
+When you want the skill to shape the whole task, paste this into your prompt:
+
+> **Use `creator-vibe` as the foundation for this task.** Let it guide every decision you make. Keep the work rigorous and within scope, without overengineering. As you go, keep checking: is the implementation moving toward the result the person actually needs, or drifting into unnecessary complexity?
+
 ## Make it the default lens
 
 If you want Codex to interpret every prompt through this lens by default, add the following to your global Codex `AGENTS.md`:
