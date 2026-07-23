@@ -1,5 +1,13 @@
 # creator-vibe
 
+<p align="center">
+  <strong>English</strong> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.es.md">Español</a>
+</p>
+
 > Stop polishing the machinery. Build what the person actually needs.
 
 Codex can be brilliant and still spend an absurd amount of effort polishing the wrong stone.
@@ -16,6 +24,25 @@ It makes the agent look beneath the literal prompt and ask:
 - Which engineering decisions serve that result—and which are just motion?
 
 This is not a shortcut around quality. It is a way to make quality answer to purpose.
+
+## Install
+
+Install the English skill for your user account:
+
+```bash
+mkdir -p "$HOME/.agents/skills/creator-vibe"
+curl -fsSL https://raw.githubusercontent.com/bish-x/creator-vibe/main/SKILL.md \
+  -o "$HOME/.agents/skills/creator-vibe/SKILL.md"
+```
+
+For a localized skill, replace `SKILL.md` in the URL with one of these paths:
+
+- `locales/ru/SKILL.md` — Russian
+- `locales/zh-CN/SKILL.md` — Simplified Chinese
+- `locales/ja/SKILL.md` — Japanese
+- `locales/es/SKILL.md` — Spanish
+
+Codex detects skill changes automatically. If the skill does not appear, restart Codex.
 
 ## What changes
 
@@ -64,6 +91,25 @@ The lens stays present in every prompt. The full skill is loaded when the task g
 `creator-vibe` does not make an agent less rigorous. It stops rigor from becoming a place to hide.
 
 The result should not merely be formally correct. It should reach the person it was made for.
+
+## Localization
+
+`README.md` and `SKILL.md` are the only English sources of truth. Maintainers edit those files; translations are generated into `README.<locale>.md` and `locales/<locale>/SKILL.md`.
+
+The `Localize English sources` workflow runs after relevant commits. On branches in the canonical repository, it commits generated translations back to the same branch so the original pull request stays self-contained; workflows in forks are skipped to protect the API secret. When English changes reach `main`—through a direct commit or a merged pull request—the workflow creates or updates a dedicated localization pull request. It uses the OpenAI Responses API, validates Markdown and skill frontmatter, and reuses source and target hashes so unchanged files do not consume API calls.
+
+Repository setup:
+
+1. Add an Actions secret named `OPENAI_API_KEY`.
+2. Optionally set the Actions variable `LOCALIZATION_MODEL` (the default is `gpt-5.6-terra`).
+3. Allow GitHub Actions to create pull requests in the repository settings.
+
+Run the same checks locally without an API call:
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/localize.py --check
+```
 
 ---
 

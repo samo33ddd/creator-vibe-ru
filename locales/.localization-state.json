@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "translations": {
+    "README.md": {
+      "es": {
+        "model": "initial-reviewed",
+        "prompt_version": "2026-07-23.3",
+        "source_sha256": "22d363b8aa556b75b9eccfd4ab180f7c99176ccbb1bfe589a2040f2929f94001",
+        "target_sha256": "e79d7b0db3dc2b2d4c278b03529748c3744d2b45741f75b84c8854256414e41d"
+      },
+      "ja": {
+        "model": "initial-reviewed",
+        "prompt_version": "2026-07-23.3",
+        "source_sha256": "22d363b8aa556b75b9eccfd4ab180f7c99176ccbb1bfe589a2040f2929f94001",
+        "target_sha256": "5fc8daeaebe3ebf432783d5a8cad60cf0c9621d8552b8acb75f647f84befd2bb"
+      },
+      "ru": {
+        "model": "initial-reviewed",
+        "prompt_version": "2026-07-23.3",
+        "source_sha256": "22d363b8aa556b75b9eccfd4ab180f7c99176ccbb1bfe589a2040f2929f94001",
+        "target_sha256": "c4ae7923a4ae8195ba7b85d5d93d596e50e545230a7eb47c0c13ea3d243362fa"
+      },
+      "zh-CN": {
+        "model": "initial-reviewed",
+        "prompt_version": "2026-07-23.3",
+        "source_sha256": "22d363b8aa556b75b9eccfd4ab180f7c99176ccbb1bfe589a2040f2929f94001",
+        "target_sha256": "ab330464b70e58e22f5c61d7e80c86fbcc23537f3f7b49e1f1c01ee0d3c9bfe7"
+      }
+    },
+    "SKILL.md": {
+      "es": {
+        "model": "initial-reviewed",
+        "prompt_version": "2026-07-23.3",
+        "source_sha256": "9d3b73a2f373bd42634e6a0199e04d52ca9651433f2b92628a86904e29bc9606",
+        "target_sha256": "88ff01291f4e8e7a878beb729bc0eb9cc11d6a9c559aad3ed8f7ac3056d84b1e"
+      },
+      "ja": {
+        "model": "initial-reviewed",
+        "prompt_version": "2026-07-23.3",
+        "source_sha256": "9d3b73a2f373bd42634e6a0199e04d52ca9651433f2b92628a86904e29bc9606",
+        "target_sha256": "61adf6bc91189ee3d7f377a20a97899c022f8f60f72714250a0925a80905a592"
+      },
+      "ru": {
+        "model": "initial-reviewed",
+        "prompt_version": "2026-07-23.3",
+        "source_sha256": "9d3b73a2f373bd42634e6a0199e04d52ca9651433f2b92628a86904e29bc9606",
+        "target_sha256": "bb051900fa3065d91afa884a5335b7a007a0e32eb6ba2ec04f709ad0723461c4"
+      },
+      "zh-CN": {
+        "model": "initial-reviewed",
+        "prompt_version": "2026-07-23.3",
+        "source_sha256": "9d3b73a2f373bd42634e6a0199e04d52ca9651433f2b92628a86904e29bc9606",
+        "target_sha256": "c54f346ec4eb7ca1505e9d61d98bd9211605e92ccdfe4a58fa6938ba0177dca3"
+      }
+    }
+  }
+}

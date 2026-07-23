@@ -1,0 +1,153 @@
+name: Localize English sources
+
+on:
+  push:
+    paths:
+      - README.md
+      - SKILL.md
+      - locales/config.json
+      - scripts/localize.py
+      - tests/test_localize.py
+  workflow_dispatch:
+
+concurrency:
+  group: localize-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  localize-branch:
+    if: >-
+      github.event_name == 'push' &&
+      github.event.repository.fork == false &&
+      github.ref_name != 'main' &&
+      github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      SOURCE_BRANCH: ${{ github.ref_name }}
+
+    steps:
+      - name: Check out the English source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Generate translations
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LOCALIZATION_MODEL: ${{ vars.LOCALIZATION_MODEL || 'gpt-5.6-terra' }}
+        run: python3 scripts/localize.py
+
+      - name: Validate translations
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/localize.py --check
+
+      - name: Commit translations to the source branch
+        shell: bash
+        run: |
+          git add --all
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync localized docs"
+          git push origin "HEAD:$SOURCE_BRANCH"
+
+  localize-main:
+    if: >-
+      github.event.repository.fork == false &&
+      ((github.event_name == 'push' &&
+      github.ref_name == 'main' &&
+      github.actor != 'github-actions[bot]') ||
+      github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      LOCALIZATION_BRANCH: automation/localizations
+
+    steps:
+      - name: Check out the English source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Prepare the localization branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$LOCALIZATION_BRANCH:refs/remotes/origin/$LOCALIZATION_BRANCH" || true
+          if git show-ref --verify --quiet "refs/remotes/origin/$LOCALIZATION_BRANCH"; then
+            git switch --create "$LOCALIZATION_BRANCH" --track "origin/$LOCALIZATION_BRANCH"
+            git merge --no-edit origin/main
+          else
+            git switch --create "$LOCALIZATION_BRANCH" origin/main
+          fi
+
+      - name: Generate translations
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LOCALIZATION_MODEL: ${{ vars.LOCALIZATION_MODEL || 'gpt-5.6-terra' }}
+        run: python3 scripts/localize.py
+
+      - name: Validate translations
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/localize.py --check
+
+      - name: Commit and push localization updates
+        id: publish
+        shell: bash
+        run: |
+          git add --all
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore: sync localized docs"
+          git push --set-upstream origin "$LOCALIZATION_BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update the localization pull request
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          existing_url="$(gh pr list \
+            --base main \
+            --head "$LOCALIZATION_BRANCH" \
+            --state open \
+            --json url \
+            --jq '.[0].url')"
+          if [[ -n "$existing_url" ]]; then
+            echo "Updated $existing_url"
+            exit 0
+          fi
+
+          body_file="$(mktemp)"
+          printf '%s\n' \
+            '## Summary' \
+            '' \
+            '- synchronize localized README and skill files with the English sources' \
+            '- preserve Markdown, links, literals, commands, and skill frontmatter contracts' \
+            '' \
+            '## Validation' \
+            '' \
+            '- `python3 -m unittest discover -s tests -v`' \
+            '- `python3 scripts/localize.py --check`' \
+            > "$body_file"
+          gh pr create \
+            --base main \
+            --head "$LOCALIZATION_BRANCH" \
+            --title "chore: sync localized docs" \
+            --body-file "$body_file"
