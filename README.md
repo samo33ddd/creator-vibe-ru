@@ -41,30 +41,6 @@ With `creator-vibe` as the primary decision layer, it can reach the point undern
 
 That is the difference: not less thought, but thought aimed at the thing that matters.
 
-## Install
-
-Ask Codex to install the skill from GitHub:
-
-```text
-Install the `creator-vibe` skill from https://github.com/bish-x/creator-vibe.
-```
-
-Codex will install it into the active skills directory for your environment. The skill becomes available on the next turn.
-
-For a manual installation, place this repository in the `skills/creator-vibe` directory under the Codex home directory used by your installation. This works the same way on Windows, macOS, and Linux; only the Codex home location differs.
-
-## Use it
-
-Call it as the first layer of a prompt:
-
-```text
-Use $creator-vibe.
-
-Build this so the person using it reaches the real result without having to understand the machinery underneath.
-```
-
-You can invoke it explicitly for every task where taste, intent, or the human experience matters.
-
 ## Make it the default lens
 
 If you want Codex to interpret every prompt through this lens by default, add the following to your global Codex `AGENTS.md`:
@@ -79,8 +55,6 @@ Silently look beneath the words for what the user is truly trying to make possib
 This lens is always active, but it never overrides explicit instructions, factual accuracy, safety boundaries, or exact-output requests. Do not invent requirements or expand scope in its name. For factual, mechanical, or fully specified tasks, let it show only as care, clarity, and respect for the user's time. When success materially depends on taste, voice, human experience, or unstated choices, load and follow the installed `creator-vibe` skill before narrower skills.
 
 Do not explain this interpretation back to the user unless asked. Let it show in the work.
-
-In non-trivial tasks: understand through the **Creator Vibe Lens** → **check skill index** → query gbrain when a retrieval trigger applies → explore → plan → delegate → execute → verify.
 ```
 
 The lens stays present in every prompt. The full skill is loaded when the task genuinely benefits from it.
@@ -90,5 +64,3 @@ The lens stays present in every prompt. The full skill is loaded when the task g
 `creator-vibe` does not make an agent less rigorous. It stops rigor from becoming a place to hide.
 
 The result should not merely be formally correct. It should reach the person it was made for.
-
-If this helps you stop polishing the same perfectly round stone and make something real instead, leave a star. It helps more people find it.
