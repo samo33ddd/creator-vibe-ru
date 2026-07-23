@@ -64,3 +64,10 @@ The lens stays present in every prompt. The full skill is loaded when the task g
 `creator-vibe` does not make an agent less rigorous. It stops rigor from becoming a place to hide.
 
 The result should not merely be formally correct. It should reach the person it was made for.
+
+---
+
+<p align="center">
+  Created by <a href="https://t.me/bishx"><strong>@bishx</strong></a><br>
+  <sub>Follow the work on Telegram.</sub>
+</p>
